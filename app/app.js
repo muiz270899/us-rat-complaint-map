@@ -25,7 +25,6 @@
   // split in the source data (all its categories are resident-filed 311
   // requests), or when its original city type is one of the resident types.
   function isCitizenPoint(meta, p) {
-    if (!citizenMode) return true;
     if (!meta || !meta.resident || !meta.resident.citizen_types) return true;
     return meta.resident.citizen_types.indexOf(p[3]) >= 0;
   }
@@ -676,14 +675,15 @@
       "<th>Mapped</th><th>% mapped</th><th>No coords</th><th>Resident-filed</th>" +
       "<th>Years</th><th>Per 100k</th></tr></thead><tbody>";
     cities.forEach(function (c) {
+      var pulled = cityPulled(c), geocoded = cityGeocoded(c);
       var per = c.population_2020_census
-        ? Math.round((c.pulled / c.population_2020_census) * 100000).toLocaleString()
+        ? Math.round((pulled / c.population_2020_census) * 100000).toLocaleString()
         : "—";
-      var pct = c.pulled > 0 ? (100 * c.geocoded / c.pulled).toFixed(1) + "%" : "—";
+      var pct = pulled > 0 ? (100 * geocoded / pulled).toFixed(1) + "%" : "—";
       var res = c.resident ? fmt(c.resident.citizen_pulled) : "—";
       var years = (c.date_min || "?").slice(0, 4) + "–" + (c.date_max || "?").slice(0, 4);
       h += "<tr><td>" + escapeHtml(c.city) + ", " + c.state + "</td>" +
-        "<td>" + fmt(c.pulled) + "</td><td>" + fmt(c.geocoded) + "</td>" +
+        "<td>" + fmt(pulled) + "</td><td>" + fmt(geocoded) + "</td>" +
         "<td>" + pct + "</td>" +
         "<td>" + fmt(c.missing_coords) + "</td>" +
         "<td>" + res + "</td>" +
@@ -807,9 +807,19 @@
     viewDirty = true;
     renderHeadStats();
     renderCityList();
+    renderCompare();
     pointLayer.redraw();
   });
   function setAllCities(mode) {
+    if (mode !== "none") {
+      var chosen = summary.cities.filter(function (c, i) {
+        return !c.error && (mode === "all" || i < 5);
+      });
+      var points = chosen.reduce(function (n, c) { return n + c.geocoded; }, 0);
+      var mb = Math.round(points * 91 / 1048576);
+      if (!window.confirm("Load " + fmt(points) + " mapped records (about " + mb +
+          " MB of data)? This can be slow or use a lot of memory on a phone.")) return;
+    }
     var cities = summary.cities.filter(function (c) { return !c.error; });
     cities.forEach(function (c, i) {
       selected[c.slug] = mode === "all" ? true : mode === "top" ? i < 5 : false;
