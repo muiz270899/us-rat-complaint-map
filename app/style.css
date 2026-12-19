@@ -112,7 +112,7 @@ table.mini td:last-child { text-align: right; font-variant-numeric: tabular-nums
 
 /* ---------------------------------------------------------------- compare + trends */
 #compareTable { overflow-x: auto; }
-table.compare { width: max-content; min-width: 760px; border-collapse: collapse; font-size: 12px; }
+table.compare { width: max-content; min-width: 760px; border-collapse: separate; border-spacing: 0; font-size: 12px; }
 table.compare th {
   text-align: right; color: var(--muted); font-weight: 650; font-size: 12px; text-transform: uppercase;
   letter-spacing: .5px; padding: 4px 4px; border-bottom: 2px solid var(--line);
@@ -208,3 +208,6 @@ footer {
 button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
 table.compare th { white-space: nowrap; }
+
+table.compare th:first-child, table.compare td:first-child { position: sticky; left: 0; z-index: 1; background: var(--panel); box-shadow: 1px 0 0 var(--line); }
+table.compare tbody tr:nth-child(even) td:first-child { background: #fbf8ef; }
