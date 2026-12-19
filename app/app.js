@@ -673,7 +673,7 @@
     var cities = summary.cities.filter(function (c) { return !c.error; })
       .slice().sort(function (a, b) { return cityPulled(b) - cityPulled(a); });
     var h = "<table class='compare'><thead><tr><th>Jurisdiction</th><th>Records</th>" +
-      "<th>Mapped</th><th>% mapped</th>" +
+      "<th>Mapped</th><th>% mapped</th><th>No coords</th><th>Resident-filed</th>" +
       "<th>Years</th><th>Per 100k / year</th></tr></thead><tbody>";
     cities.forEach(function (c) {
       var pulled = cityPulled(c), geocoded = cityGeocoded(c);
@@ -695,6 +695,8 @@
       h += "<tr><td>" + escapeHtml(c.city) + ", " + escapeHtml(c.state) + note + "</td>" +
         "<td>" + fmt(pulled) + "</td><td>" + fmt(geocoded) + "</td>" +
         "<td>" + pct + "</td>" +
+        "<td>" + fmt(pulled - geocoded) + "</td>" +
+        "<td>" + res + "</td>" +
         "<td class='dates'>" + years + "</td>" +
         "<td>" + per + "</td></tr>";
     });
