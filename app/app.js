@@ -686,8 +686,6 @@
       if (c.slug === "denver") notes.push("2024–2025 gap");
       if (["berkeley", "san-francisco", "prince-georges-county"].indexOf(c.slug) >= 0) notes.push("combined category");
       if (c.slug === "baton-rouge") notes.push("parish-wide");
-      if (c.resident) notes.push(fmt(c.resident.citizen_pulled) + " resident-filed");
-      if (pulled > geocoded) notes.push(fmt(pulled - geocoded) + " no coords");
       var note = notes.length ? "<br><span class='filter-note'>" + notes.join(" · ") + "</span>" : "";
       var pct = pulled > 0 ? (100 * geocoded / pulled).toFixed(1) + "%" : "—";
       var res = c.resident ? fmt(c.resident.citizen_pulled) : "—";
