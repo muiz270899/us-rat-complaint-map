@@ -673,7 +673,7 @@
     var cities = summary.cities.filter(function (c) { return !c.error; })
       .slice().sort(function (a, b) { return cityPulled(b) - cityPulled(a); });
     var h = "<table class='compare'><thead><tr><th>Jurisdiction</th><th>Records</th>" +
-      "<th>Mapped</th><th>% mapped</th><th>No coords</th><th>Resident-filed</th>" +
+      "<th>Mapped</th><th>% mapped</th>" +
       "<th>Years</th><th>Per 100k / year</th></tr></thead><tbody>";
     cities.forEach(function (c) {
       var pulled = cityPulled(c), geocoded = cityGeocoded(c);
@@ -686,6 +686,8 @@
       if (c.slug === "denver") notes.push("2024–2025 gap");
       if (["berkeley", "san-francisco", "prince-georges-county"].indexOf(c.slug) >= 0) notes.push("combined category");
       if (c.slug === "baton-rouge") notes.push("parish-wide");
+      if (c.resident) notes.push(fmt(c.resident.citizen_pulled) + " resident-filed");
+      if (pulled > geocoded) notes.push(fmt(pulled - geocoded) + " no coords");
       var note = notes.length ? "<br><span class='filter-note'>" + notes.join(" · ") + "</span>" : "";
       var pct = pulled > 0 ? (100 * geocoded / pulled).toFixed(1) + "%" : "—";
       var res = c.resident ? fmt(c.resident.citizen_pulled) : "—";
@@ -693,8 +695,6 @@
       h += "<tr><td>" + escapeHtml(c.city) + ", " + escapeHtml(c.state) + note + "</td>" +
         "<td>" + fmt(pulled) + "</td><td>" + fmt(geocoded) + "</td>" +
         "<td>" + pct + "</td>" +
-        "<td>" + fmt(pulled - geocoded) + "</td>" +
-        "<td>" + res + "</td>" +
         "<td class='dates'>" + years + "</td>" +
         "<td>" + per + "</td></tr>";
     });
