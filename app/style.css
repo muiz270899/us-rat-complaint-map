@@ -224,3 +224,5 @@ table.compare th:first-child, table.compare td:first-child { padding-left: 6px; 
 table.compare th:first-child, table.compare td:first-child { width: 190px; min-width: 190px; max-width: 190px; }
 
 table.compare td:first-child .filter-note { display: block; white-space: normal; overflow-wrap: break-word; }
+
+table.compare th:first-child, table.compare td:first-child { border-right: none; box-shadow: none; }
