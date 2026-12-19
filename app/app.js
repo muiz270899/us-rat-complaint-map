@@ -628,7 +628,7 @@
       ? meta.points_files.map(function (f) { return f.file; })
       : [meta.points_file || (slug + ".json")];
     Promise.all(files.map(function (f) {
-      return fetch(DATA_BASE + f).then(function (r) { return r.json(); });
+      return fetch(DATA_BASE + f).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
     })).then(function (parts) {
         var pts = [];
         parts.forEach(function (part) { pts = pts.concat(part); });
@@ -682,7 +682,7 @@
       var pct = pulled > 0 ? (100 * geocoded / pulled).toFixed(1) + "%" : "—";
       var res = c.resident ? fmt(c.resident.citizen_pulled) : "—";
       var years = (c.date_min || "?").slice(0, 4) + "–" + (c.date_max || "?").slice(0, 4);
-      h += "<tr><td>" + escapeHtml(c.city) + ", " + c.state + "</td>" +
+      h += "<tr><td>" + escapeHtml(c.city) + ", " + escapeHtml(c.state) + "</td>" +
         "<td>" + fmt(pulled) + "</td><td>" + fmt(geocoded) + "</td>" +
         "<td>" + pct + "</td>" +
         "<td>" + fmt(pulled - geocoded) + "</td>" +
@@ -710,7 +710,7 @@
         pts.push(x.toFixed(1) + "," + yy.toFixed(1));
       });
       h += "<div class='trend-row'><div class='trend-head'><span>" +
-        escapeHtml(c.city) + ", " + c.state + "</span><span class='trend-peak'>peak " +
+        escapeHtml(c.city) + ", " + escapeHtml(c.state) + "</span><span class='trend-peak'>peak " +
         peak + ": " + fmt(max) + "</span></div>" +
         "<svg viewBox='0 0 " + W + " " + H + "' preserveAspectRatio='none' class='spark'>" +
         "<polyline points='" + pts.join(" ") + "' fill='none' stroke='#b23a2e' stroke-width='1.6'/>" +
@@ -734,8 +734,8 @@
       "range, and the pulled vs mapped counts — including how Baltimore's resident-filed " +
       "cases are separated from its proactive Rat Rubout rounds.</p><h3>Sources</h3><ul class='sources'>";
     summary.cities.filter(function (c) { return !c.error; }).forEach(function (c) {
-      h += "<li><a href='" + c.source_url + "' target='_blank' rel='noopener'>" +
-        escapeHtml(c.city) + ", " + c.state + "</a> — " + escapeHtml(c.source_name || "") +
+      h += "<li><a href='" + escapeHtml(c.source_url || "#") + "' target='_blank' rel='noopener'>" +
+        escapeHtml(c.city) + ", " + escapeHtml(c.state) + "</a> — " + escapeHtml(c.source_name || "") +
         "<br><span class='filter-note'>Filter: " + escapeHtml(c.filter || "") + "</span></li>";
     });
     el.innerHTML = h + "</ul>";
@@ -746,8 +746,8 @@
     var h = "<h3>Full consolidated CSVs (all records, incl. non-geocoded)</h3>";
     summary.cities.filter(function (c) { return !c.error; }).forEach(function (c) {
       (c.csv_files || []).forEach(function (f) {
-        h += "<a href='" + DATA_BASE + f.file + "'>" + c.city + ", " + c.state +
-          " — " + f.file.split("/").pop() + " (" + fmt(f.rows) + " rows, " +
+        h += "<a href='" + escapeHtml(DATA_BASE + f.file) + "'>" + escapeHtml(c.city) + ", " + escapeHtml(c.state) +
+          " — " + escapeHtml(f.file.split("/").pop()) + " (" + fmt(f.rows) + " rows, " +
           (f.bytes / 1048576).toFixed(1) + " MB)</a>";
       });
     });
@@ -759,12 +759,13 @@
     var lines = ["city,state,date,latitude,longitude,type_original,type_standard,status"];
     function esc(v) {
       v = String(v == null ? "" : v);
-      return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+      if (/^[=+\-@]/.test(v)) v = "'" + v;
+      return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
     }
     eachSelectedRecord(function (r) {
       lines.push([esc(r.city), esc(r.state), r.date, r.lat, r.lng, esc(r.to), esc(r.ts), esc(r.status)].join(","));
     });
-    var blob = new Blob([lines.join("\n")], { type: "text/csv" });
+    var blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv" });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = "rat-complaints-selection.csv";

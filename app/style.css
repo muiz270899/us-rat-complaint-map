@@ -204,3 +204,5 @@ footer {
   .map-status { position: static; max-width: none; margin: 8px 8px 0; }
   .legend { position: static; margin: 8px; box-shadow: none; min-width: 0; }
 }
+
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
