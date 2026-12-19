@@ -218,3 +218,5 @@ table.compare th, table.compare td { padding-left: 3px; padding-right: 3px; }
 
 table.compare th, table.compare td { border-right: 1px solid #b8a888; vertical-align: top; }
 table.compare th:last-child, table.compare td:last-child { border-right: none; }
+
+table.compare th:first-child, table.compare td:first-child { padding-left: 6px; }
