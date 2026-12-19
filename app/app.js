@@ -682,9 +682,9 @@
         ? Math.round((pulled / spanYears / c.population_2020_census) * 100000).toLocaleString()
         : "—";
       var notes = [];
-      if ((c.date_max || "") < "2025-01-01") notes.push("historical series");
+      if ((c.date_max || "") < "2025-01-01") notes.push("historical");
       if (c.slug === "denver") notes.push("2024–2025 gap");
-      if (["berkeley", "san-francisco", "prince-georges-county"].indexOf(c.slug) >= 0) notes.push("combined category");
+      if (["berkeley", "san-francisco", "prince-georges-county"].indexOf(c.slug) >= 0) notes.push("combined");
       if (c.slug === "baton-rouge") notes.push("parish-wide");
       var note = notes.length ? "<br><span class='filter-note'>" + notes.join(" · ") + "</span>" : "";
       var pct = pulled > 0 ? (100 * geocoded / pulled).toFixed(1) + "%" : "—";
