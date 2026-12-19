@@ -50,7 +50,7 @@ def log(*a):
 
 def curl(url, timeout=300):
     """GET via curl; returns body text or raises."""
-    for attempt in range(3):
+    for attempt in range(6):
         p = subprocess.run(
             ["curl", "-sL", "--fail", "--max-time", str(timeout), url],
             capture_output=True, text=True, timeout=timeout + 30,
@@ -58,7 +58,7 @@ def curl(url, timeout=300):
         if p.returncode == 0 and p.stdout:
             return p.stdout
         log("  curl retry", attempt, "rc", p.returncode, url[:110])
-        time.sleep(2 + attempt * 2)
+        time.sleep(min(60, 2 ** attempt * 2))
     raise RuntimeError(f"curl failed: {url[:160]}")
 
 
@@ -255,7 +255,10 @@ def norm_date(v):
     s = str(v).strip()
     if not s:
         return ""
-    return s[:10]
+    try:
+        return datetime.strptime(s[:10], "%Y-%m-%d").strftime("%Y-%m-%d")
+    except ValueError:
+        return ""
 
 
 def norm_coord(v):

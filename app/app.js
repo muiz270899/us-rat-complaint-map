@@ -588,6 +588,7 @@
       cb.checked = !!selected[c.slug];
       cb.addEventListener("change", function () {
         selected[c.slug] = cb.checked;
+        if (!cb.checked) delete loaded[c.slug];
         viewDirty = true;
         ensureLoaded(c.slug, row.querySelector(".ld"));
         pointLayer.redraw();
@@ -833,6 +834,7 @@
     var cities = summary.cities.filter(function (c) { return !c.error; });
     cities.forEach(function (c, i) {
       selected[c.slug] = mode === "all" ? true : mode === "top" ? i < 5 : false;
+      if (!selected[c.slug]) delete loaded[c.slug];
     });
     viewDirty = true;
     renderCityList();

@@ -57,7 +57,7 @@ aside section {
   box-shadow: var(--shadow); padding: 12px 14px 13px; margin-bottom: 12px;
 }
 aside h2 {
-  font-size: 11.5px; text-transform: uppercase; letter-spacing: 1.1px; font-weight: 700;
+  font-size: 12px; text-transform: uppercase; letter-spacing: 1.1px; font-weight: 700;
   margin: 0 0 10px; color: var(--ink); display: flex; align-items: center; gap: 7px;
 }
 aside h2::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); flex: none; }
@@ -91,9 +91,9 @@ button.primary:hover { background: linear-gradient(180deg, #b23a2e, #a52f24); }
 .city-item:hover { background: #faf5e8; }
 .city-item input[type="checkbox"] { margin-top: 2px; accent-color: var(--accent); width: 14px; height: 14px; flex: none; }
 .city-item .nm { flex: 1; font-weight: 550; line-height: 1.3; }
-.city-item .nm .sub { display: block; font-size: 11px; font-weight: 400; color: var(--faint); margin-top: 1px; }
+.city-item .nm .sub { display: block; font-size: 12px; font-weight: 400; color: var(--faint); margin-top: 1px; }
 .city-item .ct { color: var(--ink); font-size: 12.5px; font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.city-item .ld { color: var(--accent); font-size: 11px; }
+.city-item .ld { color: var(--accent); font-size: 12px; }
 
 /* ---------------------------------------------------------------- summaries */
 .sel-summary { font-size: 15px; font-weight: 700; color: var(--ink); }
@@ -112,27 +112,27 @@ table.mini td:last-child { text-align: right; font-variant-numeric: tabular-nums
 
 /* ---------------------------------------------------------------- compare + trends */
 #compareTable { overflow-x: auto; }
-table.compare { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+table.compare { width: 100%; border-collapse: collapse; font-size: 12px; }
 table.compare th {
-  text-align: right; color: var(--muted); font-weight: 650; font-size: 10px; text-transform: uppercase;
+  text-align: right; color: var(--muted); font-weight: 650; font-size: 12px; text-transform: uppercase;
   letter-spacing: .5px; padding: 4px 4px; border-bottom: 2px solid var(--line);
 }
 table.compare th:first-child { text-align: left; }
 table.compare td { text-align: right; padding: 4px; border-bottom: 1px solid #f3eedd; font-variant-numeric: tabular-nums; white-space: nowrap; }
 table.compare tbody tr:nth-child(even) td { background: #fbf8ef; }
 table.compare td:first-child { text-align: left; white-space: normal; font-weight: 600; color: var(--ink); }
-table.compare td.dates { font-size: 10.5px; color: var(--muted); }
+table.compare td.dates { font-size: 12px; color: var(--muted); }
 .trend-row { margin-bottom: 11px; }
 .trend-row:last-child { margin-bottom: 2px; }
 .trend-head { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; color: var(--ink); }
-.trend-peak { color: var(--accent-dark); font-weight: 600; font-size: 11.5px; }
+.trend-peak { color: var(--accent-dark); font-weight: 600; font-size: 12px; }
 .spark { width: 100%; height: 34px; display: block; background: linear-gradient(180deg, #fff, #fbf8ef); border: 1px solid var(--line); border-radius: 6px; margin-top: 3px; }
-.trend-years { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--faint); margin-top: 2px; }
+.trend-years { display: flex; justify-content: space-between; font-size: 12px; color: var(--faint); margin-top: 2px; }
 ul.sources { margin: 4px 0; padding-left: 16px; font-size: 12.5px; line-height: 1.55; }
 ul.sources li { margin-bottom: 5px; }
 ul.sources a { color: var(--accent-dark); font-weight: 600; text-decoration: none; }
 ul.sources a:hover { text-decoration: underline; }
-.filter-note { color: var(--muted); font-size: 11.5px; }
+.filter-note { color: var(--muted); font-size: 12px; }
 .fetched-note {
   display: inline-block; background: #eef4ea; border: 1px solid #cfdfc2; color: #3c5a2e;
   border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600; margin: 2px 0 6px;
