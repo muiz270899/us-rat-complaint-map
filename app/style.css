@@ -215,3 +215,6 @@ aside p, aside li, aside label { overflow-wrap: break-word; }
 aside svg { max-width: 100%; }
 
 table.compare th, table.compare td { padding-left: 3px; padding-right: 3px; }
+
+table.compare th, table.compare td { border-right: 1px solid var(--line); vertical-align: top; }
+table.compare th:last-child, table.compare td:last-child { border-right: none; }
