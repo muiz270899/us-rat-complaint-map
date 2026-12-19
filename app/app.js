@@ -610,7 +610,7 @@
       nm.appendChild(sub);
       var ct = document.createElement("span");
       ct.className = "ct";
-      ct.textContent = fmt(c.geocoded);
+      ct.textContent = fmt(cityGeocoded(c));
       var ld = document.createElement("span");
       ld.className = "ld";
       row.appendChild(cb); row.appendChild(nm); row.appendChild(ct); row.appendChild(ld);
@@ -670,7 +670,7 @@
   function renderCompare() {
     var el = document.getElementById("compareTable");
     var cities = summary.cities.filter(function (c) { return !c.error; })
-      .slice().sort(function (a, b) { return b.pulled - a.pulled; });
+      .slice().sort(function (a, b) { return cityPulled(b) - cityPulled(a); });
     var h = "<table class='compare'><thead><tr><th>Jurisdiction</th><th>Records</th>" +
       "<th>Mapped</th><th>% mapped</th><th>No coords</th><th>Resident-filed</th>" +
       "<th>Years</th><th>Per 100k</th></tr></thead><tbody>";
@@ -685,7 +685,7 @@
       h += "<tr><td>" + escapeHtml(c.city) + ", " + c.state + "</td>" +
         "<td>" + fmt(pulled) + "</td><td>" + fmt(geocoded) + "</td>" +
         "<td>" + pct + "</td>" +
-        "<td>" + fmt(c.missing_coords) + "</td>" +
+        "<td>" + fmt(pulled - geocoded) + "</td>" +
         "<td>" + res + "</td>" +
         "<td class='dates'>" + years + "</td>" +
         "<td>" + per + "</td></tr>";
@@ -816,7 +816,8 @@
         return !c.error && (mode === "all" || i < 5);
       });
       var points = chosen.reduce(function (n, c) { return n + c.geocoded; }, 0);
-      var mb = Math.round(points * 91 / 1048576);
+      var bytes = chosen.reduce(function (n, c) { return n + (c.points_bytes || c.geocoded * 96); }, 0);
+      var mb = Math.round(bytes / 1048576);
       if (!window.confirm("Load " + fmt(points) + " mapped records (about " + mb +
           " MB of data)? This can be slow or use a lot of memory on a phone.")) return;
     }
@@ -840,6 +841,8 @@
     viewMode = mode;
     document.getElementById("btnViewPoints").classList.toggle("active", mode === "points");
     document.getElementById("btnViewHeat").classList.toggle("active", mode === "heat");
+    document.getElementById("btnViewPoints").setAttribute("aria-pressed", mode === "points");
+    document.getElementById("btnViewHeat").setAttribute("aria-pressed", mode === "heat");
     document.getElementById("legendPoints").hidden = mode !== "points";
     document.getElementById("legendHeat").hidden = mode !== "heat";
     pointLayer.redraw();

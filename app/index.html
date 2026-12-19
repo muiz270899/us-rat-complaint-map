@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>US 311 Rat Complaint Map — National Open Data Atlas</title>
+<meta name="description" content="Interactive national map of rat and rodent complaints from official US city 311 open-data portals.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2742%27 fill=%27%23b23a2e%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -85,8 +87,8 @@
     <section>
       <h2>Export</h2>
       <button id="btnCsv" type="button" class="primary">Download CSV of current selection</button>
-      <p class="hint">Exports exactly what is selected above (cities + dates),
-      including latitude and longitude for every record.</p>
+      <p class="hint">Exports the mapped records in the current selection (cities + dates),
+      including latitude and longitude. Records without coordinates are in the full CSVs below.</p>
       <div id="fullCsv"></div>
     </section>
 
@@ -110,10 +112,10 @@
   <div id="mapWrap">
     <div id="map"></div>
     <div class="view-toggle" role="group" aria-label="Map view mode">
-      <button id="btnViewPoints" type="button" class="active">Points</button>
-      <button id="btnViewHeat" type="button">Heatmap</button>
+      <button id="btnViewPoints" type="button" class="active" aria-pressed="true">Points</button>
+      <button id="btnViewHeat" type="button" aria-pressed="false">Heatmap</button>
     </div>
-    <div id="mapStatus" class="map-status">Loading…</div>
+    <div id="mapStatus" class="map-status" aria-live="polite">Loading…</div>
     <div class="legend" id="legendPoints">
       <div><span class="dot dot-single"></span> Individual complaint (zoom in)</div>
       <div><span class="dot dot-cluster"></span> Aggregated complaints per area (zoomed out)</div>
@@ -131,6 +133,7 @@
   <span>Basemap © OpenStreetMap contributors. Complaint data © the respective cities, via their open-data portals.</span>
 </footer>
 
+<noscript><p style="padding:16px">This interactive map needs JavaScript enabled.</p></noscript>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="app.js"></script>
 </body>
