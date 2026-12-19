@@ -210,3 +210,6 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 table.compare th { white-space: nowrap; }
 table.compare th:first-child, table.compare td:first-child { position: sticky; left: 0; z-index: 1; background: var(--panel); box-shadow: 1px 0 0 var(--line); }
 table.compare tbody tr:nth-child(even) td:first-child { background: #fbf8ef; }
+
+aside p, aside li, aside label { overflow-wrap: break-word; }
+aside svg { max-width: 100%; }
