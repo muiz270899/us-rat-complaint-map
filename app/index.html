@@ -6,7 +6,7 @@
 <title>US 311 Rat Complaint Map — National Open Data Atlas</title>
 <meta name="description" content="Interactive national map of rat and rodent complaints from official US city 311 open-data portals.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2742%27 fill=%27%23b23a2e%27/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -70,7 +70,7 @@
     <section>
       <h2>City comparison</h2>
       <div id="compareTable"></div>
-      <p class="hint">“Per 100k” = complaint <em>records</em> per 100,000 residents
+      <p class="hint">“Per 100k / year” = complaint <em>records</em> per year per 100,000 residents
       (population: 2020 US Census, city proper). It measures reporting volume,
       <strong>not</strong> rat population. “Resident-filed” is shown only where
       the source data separates resident-filed cases from city-initiated
@@ -134,7 +134,7 @@
 </footer>
 
 <noscript><p style="padding:16px">This interactive map needs JavaScript enabled.</p></noscript>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="app.js"></script>
 </body>
 </html>

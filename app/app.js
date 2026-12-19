@@ -673,16 +673,23 @@
       .slice().sort(function (a, b) { return cityPulled(b) - cityPulled(a); });
     var h = "<table class='compare'><thead><tr><th>Jurisdiction</th><th>Records</th>" +
       "<th>Mapped</th><th>% mapped</th><th>No coords</th><th>Resident-filed</th>" +
-      "<th>Years</th><th>Per 100k</th></tr></thead><tbody>";
+      "<th>Years</th><th>Per 100k / year</th></tr></thead><tbody>";
     cities.forEach(function (c) {
       var pulled = cityPulled(c), geocoded = cityGeocoded(c);
+      var spanYears = Math.max(1, ((Date.parse(c.date_max) - Date.parse(c.date_min)) / 31557600000) || 1);
       var per = c.population_2020_census
-        ? Math.round((pulled / c.population_2020_census) * 100000).toLocaleString()
+        ? Math.round((pulled / spanYears / c.population_2020_census) * 100000).toLocaleString()
         : "—";
+      var notes = [];
+      if ((c.date_max || "") < "2025-01-01") notes.push("historical series");
+      if (c.slug === "denver") notes.push("2024–2025 gap");
+      if (["berkeley", "san-francisco", "prince-georges-county"].indexOf(c.slug) >= 0) notes.push("combined category");
+      if (c.slug === "baton-rouge") notes.push("parish-wide");
+      var note = notes.length ? "<br><span class='filter-note'>" + notes.join(" · ") + "</span>" : "";
       var pct = pulled > 0 ? (100 * geocoded / pulled).toFixed(1) + "%" : "—";
       var res = c.resident ? fmt(c.resident.citizen_pulled) : "—";
       var years = (c.date_min || "?").slice(0, 4) + "–" + (c.date_max || "?").slice(0, 4);
-      h += "<tr><td>" + escapeHtml(c.city) + ", " + escapeHtml(c.state) + "</td>" +
+      h += "<tr><td>" + escapeHtml(c.city) + ", " + escapeHtml(c.state) + note + "</td>" +
         "<td>" + fmt(pulled) + "</td><td>" + fmt(geocoded) + "</td>" +
         "<td>" + pct + "</td>" +
         "<td>" + fmt(pulled - geocoded) + "</td>" +
@@ -705,7 +712,8 @@
       years.forEach(function (y) { if (c.by_year[y] > max) { max = c.by_year[y]; peak = y; } });
       var W = 262, H = 34, pts = [];
       years.forEach(function (y, i) {
-        var x = years.length === 1 ? W / 2 : (i / (years.length - 1)) * (W - 4) + 2;
+        var firstYear = +years[0], lastYear = +years[years.length - 1];
+        var x = lastYear === firstYear ? W / 2 : ((+y - firstYear) / (lastYear - firstYear)) * (W - 4) + 2;
         var yy = H - 3 - (c.by_year[y] / max) * (H - 8);
         pts.push(x.toFixed(1) + "," + yy.toFixed(1));
       });
@@ -717,7 +725,7 @@
         "</svg><div class='trend-years'><span>" + years[0] + "</span><span>" +
         years[years.length - 1] + "</span></div></div>";
     });
-    el.innerHTML = h || "<p class='hint'>No trend data.</p>";
+    el.innerHTML = (h || "<p class='hint'>No trend data.</p>") + "<p class='hint'>Boston and Pittsburgh are omitted because their sources do not publish yearly totals here; Berkeley has only one year. The latest year may be partial, and Denver has a 2024–2025 data gap.</p>";
   }
 
   function renderAbout() {
@@ -729,7 +737,7 @@
       "re-runnable end-to-end from a clean checkout; see the repository README for the " +
       "methodology, cleaning rules and per-city coverage.</p>" +
       "<p class='hint'><strong>Full coverage documentation:</strong> " +
-      "<a href='../COVERAGE.md' target='_blank' rel='noopener'>COVERAGE.md</a> lists, " +
+      "<a href='https://github.com/muiz270899/us-rat-complaint-map/blob/main/COVERAGE.md' target='_blank' rel='noopener'>COVERAGE.md</a> lists, " +
       "for every jurisdiction, the source dataset, the exact category filter used, the date " +
       "range, and the pulled vs mapped counts — including how Baltimore's resident-filed " +
       "cases are separated from its proactive Rat Rubout rounds.</p><h3>Sources</h3><ul class='sources'>";
