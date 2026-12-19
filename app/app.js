@@ -704,18 +704,19 @@
   function renderTrends() {
     var el = document.getElementById("trends");
     var cities = summary.cities.filter(function (c) { return !c.error && c.by_year; })
-      .slice().sort(function (a, b) { return b.pulled - a.pulled; });
+      .slice().sort(function (a, b) { return cityPulled(b) - cityPulled(a); });
     var h = "";
     cities.forEach(function (c) {
-      var years = Object.keys(c.by_year).sort();
+      var series = citizenMode && c.resident && c.resident.citizen_by_year ? c.resident.citizen_by_year : c.by_year;
+      var years = Object.keys(series).sort();
       if (years.length < 2) return;
       var max = 0, peak = years[0];
-      years.forEach(function (y) { if (c.by_year[y] > max) { max = c.by_year[y]; peak = y; } });
+      years.forEach(function (y) { if (series[y] > max) { max = series[y]; peak = y; } });
       var W = 262, H = 34, pts = [];
       years.forEach(function (y, i) {
         var firstYear = +years[0], lastYear = +years[years.length - 1];
         var x = lastYear === firstYear ? W / 2 : ((+y - firstYear) / (lastYear - firstYear)) * (W - 4) + 2;
-        var yy = H - 3 - (c.by_year[y] / max) * (H - 8);
+        var yy = H - 3 - (series[y] / max) * (H - 8);
         pts.push(x.toFixed(1) + "," + yy.toFixed(1));
       });
       h += "<div class='trend-row'><div class='trend-head'><span>" +
@@ -818,6 +819,7 @@
     renderHeadStats();
     renderCityList();
     renderCompare();
+    renderTrends();
     pointLayer.redraw();
   });
   function setAllCities(mode) {

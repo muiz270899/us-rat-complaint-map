@@ -292,7 +292,26 @@
     "proactive_pulled": 1777181,
     "proactive_geocoded": 1776223,
     "other_pulled": 325,
-    "note": "Resident-filed = 'SW-Rat Rubout' complaints, their follow-up visits, and 'HCD-Rodents' housing complaints. Proactive = 'SW-Rat Rubout Proactive' baiting/inspection rounds initiated by the city itself. Other = the two 'Alley Concern' types."
+    "note": "Resident-filed = 'SW-Rat Rubout' complaints, their follow-up visits, and 'HCD-Rodents' housing complaints. Proactive = 'SW-Rat Rubout Proactive' baiting/inspection rounds initiated by the city itself. Other = the two 'Alley Concern' types.",
+    "citizen_by_year": {
+     "2010": 9988,
+     "2011": 9466,
+     "2012": 10769,
+     "2013": 10678,
+     "2014": 9970,
+     "2015": 11489,
+     "2016": 10245,
+     "2017": 7893,
+     "2018": 6619,
+     "2019": 6377,
+     "2020": 6516,
+     "2021": 9812,
+     "2022": 7944,
+     "2023": 7389,
+     "2024": 6757,
+     "2025": 6019,
+     "2026": 7252
+    }
    }
   },
   {
