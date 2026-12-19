@@ -48,7 +48,7 @@ header .sub { margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #b9c6c
 main { flex: 1; display: flex; min-height: 0; }
 aside {
   width: 344px; overflow-y: auto; padding: 14px 14px 20px; background: var(--paper);
-  border-right: 1px solid var(--line); scrollbar-width: thin;
+  border-right: 1px solid #b8a888; scrollbar-width: thin;
 }
 aside::-webkit-scrollbar, .city-list::-webkit-scrollbar { width: 8px; }
 aside::-webkit-scrollbar-thumb, .city-list::-webkit-scrollbar-thumb { background: #cfc5a5; border-radius: 4px; }
@@ -216,5 +216,5 @@ aside svg { max-width: 100%; }
 
 table.compare th, table.compare td { padding-left: 3px; padding-right: 3px; }
 
-table.compare th, table.compare td { border-right: 1px solid var(--line); vertical-align: top; }
+table.compare th, table.compare td { border-right: 1px solid #b8a888; vertical-align: top; }
 table.compare th:last-child, table.compare td:last-child { border-right: none; }
