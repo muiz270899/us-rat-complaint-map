@@ -672,7 +672,7 @@
     var el = document.getElementById("compareTable");
     var cities = summary.cities.filter(function (c) { return !c.error; })
       .slice().sort(function (a, b) { return cityPulled(b) - cityPulled(a); });
-    var h = "<table class='compare' translate='no'><thead><tr><th>Jurisdiction</th><th>Records</th>" +
+    var h = "<table class='compare'><thead><tr><th>Jurisdiction</th><th>Records</th>" +
       "<th>Mapped</th><th>% mapped</th><th>No coords</th><th>Resident-filed</th>" +
       "<th>Years</th><th>Per 100k / year</th></tr></thead><tbody>";
     cities.forEach(function (c) {
@@ -682,11 +682,11 @@
         ? Math.round((pulled / spanYears / c.population_2020_census) * 100000).toLocaleString()
         : "—";
       var notes = [];
-      if ((c.date_max || "") < "2025-01-01") notes.push("historical");
+      if ((c.date_max || "") < "2025-01-01") notes.push("historical series");
       if (c.slug === "denver") notes.push("2024–2025 gap");
-      if (["berkeley", "san-francisco", "prince-georges-county"].indexOf(c.slug) >= 0) notes.push("combined");
+      if (["berkeley", "san-francisco", "prince-georges-county"].indexOf(c.slug) >= 0) notes.push("combined category");
       if (c.slug === "baton-rouge") notes.push("parish-wide");
-      var note = "";
+      var note = notes.length ? "<br><span class='filter-note'>" + notes.join(" · ") + "</span>" : "";
       var pct = pulled > 0 ? (100 * geocoded / pulled).toFixed(1) + "%" : "—";
       var res = c.resident ? fmt(c.resident.citizen_pulled) : "—";
       var years = (c.date_min || "?").slice(0, 4) + "–" + (c.date_max || "?").slice(0, 4);
